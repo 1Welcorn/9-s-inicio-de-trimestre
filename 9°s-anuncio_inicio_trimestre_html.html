@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>English, Media & Critical Thinking – 9º Ano</title>
+  <style>
+    :root {
+      --blue: #2563eb;
+      --dark-blue: #1e3a8a;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --yellow: #facc15;
+      --orange: #f97316;
+      --red: #ef4444;
+      --purple: #7c3aed;
+      --ink: #172033;
+      --muted: #64748b;
+      --bg: #eef6ff;
+      --card: #ffffff;
+      --soft: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.18), transparent 34%),
+        radial-gradient(circle at top right, rgba(6, 182, 212, 0.18), transparent 30%),
+        linear-gradient(180deg, #eff6ff, #f8fafc 45%, #eef2ff);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 50px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb 52%, #06b6d4);
+      color: white;
+      border-radius: 28px;
+      padding: 42px 32px;
+      box-shadow: 0 22px 55px rgba(30, 58, 138, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      right: -70px;
+      top: -80px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.16);
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .subtitle {
+      margin-top: 18px;
+      font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+      max-width: 780px;
+      opacity: 0.96;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero .meta {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      margin-top: 22px;
+      padding: 10px 16px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 999px;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      background: var(--card);
+      margin-top: 22px;
+      padding: 28px;
+      border-radius: 24px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      color: var(--dark-blue);
+      font-size: clamp(1.45rem, 3vw, 2rem);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 {
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: #334155;
+      margin-top: 0;
+    }
+
+    .mission {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .pill {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--soft);
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    ul {
+      margin: 10px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      margin-top: 16px;
+      background: white;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #dbeafe;
+      color: #1e3a8a;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .project {
+      background: linear-gradient(135deg, #ecfeff, #eff6ff);
+      border: 2px solid #bae6fd;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .word {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.05);
+    }
+
+    .word strong {
+      color: #1d4ed8;
+    }
+
+    button.audio {
+      border: none;
+      background: #2563eb;
+      color: white;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    button.audio:hover {
+      background: #1e40af;
+    }
+
+    .tips {
+      background: linear-gradient(135deg, #fef9c3, #ffedd5);
+      border: 1px solid #fde68a;
+    }
+
+    .footer {
+      text-align: center;
+      color: #475569;
+      padding: 28px 10px 0;
+      font-weight: 700;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 620px) {
+      .hero, section {
+        border-radius: 20px;
+        padding: 24px;
+      }
+
+      th, td {
+        font-size: 0.92rem;
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>English, Media & Critical Thinking</h1>
+      <p class="subtitle">Argumentation, digital citizenship and intercultural communication in contemporary English</p>
+      <div class="meta">9º Ano | 2º Trimestre – 2026</div>
+    </header>
+
+    <section>
+      <h2>👋 Welcome, students!</h2>
+      <p class="lead">
+        Neste trimestre, vamos estudar inglês conectado ao mundo real: notícias, fake news, inteligência artificial, meio ambiente, bullying, cultura digital, identidade e o papel global da língua inglesa.
+      </p>
+      <p>
+        Nosso objetivo não é falar inglês perfeito. Nosso objetivo é usar o inglês para interpretar, argumentar, comunicar ideias, participar de discussões e compreender melhor o mundo ao nosso redor.
+      </p>
+    </section>
+
+    <section>
+      <h2>🎯 Nossa missão no 2º trimestre</h2>
+      <p>Durante esta etapa, vamos usar o inglês para:</p>
+      <div class="mission">
+        <div class="pill">interpretar textos</div>
+        <div class="pill">argumentar ideias</div>
+        <div class="pill">identificar fake news</div>
+        <div class="pill">usar conectores</div>
+        <div class="pill">debater temas atuais</div>
+        <div class="pill">falar com mais confiança</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>📚 O que vamos aprender</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Leitura e interpretação</span>
+          <ul>
+            <li>Fatos e opiniões.</li>
+            <li>Fake news, misinformation e disinformation.</li>
+            <li>Textos jornalísticos e digitais.</li>
+            <li>Informações explícitas e implícitas.</li>
+            <li>Tema e finalidade dos textos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Conhecimentos linguísticos</span>
+          <ul>
+            <li>Conectores de adição, contraste, condição, conclusão e síntese.</li>
+            <li>Simple past: regular verbs.</li>
+            <li>Escolha lexical e efeitos de sentido.</li>
+            <li>Vocabulário de mídia, tecnologia, meio ambiente e sociedade.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Oralidade</span>
+          <ul>
+            <li>Expressar opiniões.</li>
+            <li>Concordar e discordar.</li>
+            <li>Debater em pares e grupos.</li>
+            <li>Apresentar argumentos.</li>
+            <li>Participar usando chunks comunicativos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="tag">Cultura e sociedade</span>
+          <ul>
+            <li>Expansão da língua inglesa pelo mundo.</li>
+            <li>Inglês, cultura e identidade.</li>
+            <li>Bullying e cyberbullying.</li>
+            <li>Cidadania digital.</li>
+            <li>Consumo consciente e meio ambiente.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>🧭 Descritores trabalhados</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Descritor</th>
+            <th>Descrição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>D05</strong></td><td>Interpretar texto com auxílio de material gráfico diverso, como propagandas, quadrinhos, fotos e outros recursos visuais.</td></tr>
+          <tr><td><strong>D06</strong></td><td>Identificar o tema de um texto.</td></tr>
+          <tr><td><strong>D12</strong></td><td>Identificar a finalidade de textos de diferentes gêneros.</td></tr>
+          <tr><td><strong>D14</strong></td><td>Distinguir um fato da opinião relativa a esse fato.</td></tr>
+          <tr><td><strong>D15</strong></td><td>Estabelecer relações lógico-discursivas presentes no texto, marcadas por conjunções, advérbios etc.</td></tr>
+          <tr><td><strong>D18</strong></td><td>Reconhecer o efeito de sentido decorrente da escolha de uma determinada palavra ou expressão.</td></tr>
+          <tr><td><strong>D19</strong></td><td>Reconhecer o efeito de sentido decorrente da exploração de recursos ortográficos e/ou morfossintáticos.</td></tr>
+          <tr><td><strong>D20</strong></td><td>Reconhecer diferentes formas de tratar uma informação na comparação de textos que tratam do mesmo tema.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>📝 Como será a avaliação</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Valor</th>
+            <th>Foco</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Avaliação escrita</td><td><strong>4,0</strong></td><td>Interpretação, descritores, vocabulário em contexto, fatos/opiniões, conectores e leitura crítica.</td></tr>
+          <tr><td>Plataforma Inglês Paraná High</td><td><strong>2,0</strong></td><td>Prática contínua, autonomia, listening, vocabulary, revisão e contato frequente com o inglês.</td></tr>
+          <tr><td>Simulado / Prova Paraná</td><td><strong>2,0</strong></td><td>Descritores, leitura, interpretação, análise de gêneros e resolução de questões no modelo da Prova Paraná.</td></tr>
+          <tr><td>Projetos, produções e participação</td><td><strong>2,0</strong></td><td>Oralidade, colaboração, argumentação, produção multimodal, debates e atividades em sala.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="project">
+      <h2>🎙️ Projeto final do trimestre</h2>
+      <h3>World Cup Voices Podcast Project</h3>
+      <p>
+        Neste trimestre, nossa culminância será a produção de um <strong>podcast em inglês</strong> com temas relacionados à Copa do Mundo, cultura, identidade, esporte, mídia, países, rivalidades históricas, inclusão, curiosidades e impacto social do futebol.
+      </p>
+
+      <p>
+        Cada grupo deverá criar:
+      </p>
+
+      <div class="mission">
+        <div class="pill">podcast em inglês</div>
+        <div class="pill">cartaz oficial</div>
+        <div class="pill">identidade visual</div>
+        <div class="pill">roteiro colaborativo</div>
+        <div class="pill">fala oral organizada</div>
+        <div class="pill">tema da Copa</div>
+      </div>
+
+      <p>
+        O cartaz funcionará como a identidade visual do podcast, representando o tema escolhido pelo grupo.
+      </p>
+
+      <h3>🌍 Possíveis temas</h3>
+      <ul>
+        <li>World Cup history</li>
+        <li>Famous players</li>
+        <li>Football and culture</li>
+        <li>Women’s football</li>
+        <li>Football and social media</li>
+        <li>Football rivalries</li>
+        <li>World Cup curiosities</li>
+        <li>Sportsmanship and respect</li>
+        <li>Football and identity</li>
+        <li>Football and racism</li>
+      </ul>
+
+      <h3>📋 Critérios de avaliação</h3>
+      <p>
+        O projeto terá valor total de <strong>2,0 pontos</strong>. Cada critério abaixo valerá <strong>0,5 ponto</strong>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Critério</th>
+            <th>Valor</th>
+            <th>O que será observado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Oralidade e pronúncia</strong></td>
+            <td><strong>0,5</strong></td>
+            <td>Clareza na fala, esforço comunicativo, pronúncia compreensível e participação oral.</td>
+          </tr>
+          <tr>
+            <td><strong>Uso da língua inglesa</strong></td>
+            <td><strong>0,5</strong></td>
+            <td>Uso de vocabulário do trimestre, chunks estudados e construção de ideias em inglês.</td>
+          </tr>
+          <tr>
+            <td><strong>Criatividade e conteúdo</strong></td>
+            <td><strong>0,5</strong></td>
+            <td>Qualidade das ideias, criatividade, organização e relevância do tema escolhido.</td>
+          </tr>
+          <tr>
+            <td><strong>Cartaz e trabalho em grupo</strong></td>
+            <td><strong>0,5</strong></td>
+            <td>Qualidade visual do cartaz, identidade do podcast, colaboração e organização do grupo.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>🏆 Rubrica simplificada</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Nível</th>
+            <th>Descrição</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Excelente</strong></td>
+            <td>O grupo demonstrou excelente participação, criatividade, organização, uso consistente do inglês e ótima apresentação oral.</td>
+          </tr>
+          <tr>
+            <td><strong>Bom</strong></td>
+            <td>O grupo apresentou boa comunicação, participação e organização, utilizando o inglês adequadamente na maior parte do projeto.</td>
+          </tr>
+          <tr>
+            <td><strong>Regular</strong></td>
+            <td>O grupo apresentou participação parcial, pouca variedade linguística ou necessidade frequente de apoio.</td>
+          </tr>
+          <tr>
+            <td><strong>Em desenvolvimento</strong></td>
+            <td>O grupo apresentou pouca participação, baixa organização ou uso muito limitado da língua inglesa.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        🎧 O mais importante será comunicar ideias, trabalhar em equipe e utilizar o inglês de maneira significativa e criativa.
+      </p>
+    </section>
+
+    <section>
+      <h2>🔊 20 palavras prioritárias</h2>
+      <p>Clique no botão de áudio para ouvir a pronúncia em inglês.</p>
+      <div class="vocab-grid">
+        <div class="word"><span><strong>opinion</strong><br>opinião</span><button class="audio" onclick="speak('opinion')">▶</button></div>
+        <div class="word"><span><strong>argument</strong><br>argumento</span><button class="audio" onclick="speak('argument')">▶</button></div>
+        <div class="word"><span><strong>evidence</strong><br>evidência</span><button class="audio" onclick="speak('evidence')">▶</button></div>
+        <div class="word"><span><strong>fact</strong><br>fato</span><button class="audio" onclick="speak('fact')">▶</button></div>
+        <div class="word"><span><strong>fake news</strong><br>notícia falsa</span><button class="audio" onclick="speak('fake news')">▶</button></div>
+        <div class="word"><span><strong>source</strong><br>fonte</span><button class="audio" onclick="speak('source')">▶</button></div>
+        <div class="word"><span><strong>media</strong><br>mídia</span><button class="audio" onclick="speak('media')">▶</button></div>
+        <div class="word"><span><strong>environment</strong><br>meio ambiente</span><button class="audio" onclick="speak('environment')">▶</button></div>
+        <div class="word"><span><strong>bullying</strong><br>bullying</span><button class="audio" onclick="speak('bullying')">▶</button></div>
+        <div class="word"><span><strong>cyberbullying</strong><br>cyberbullying</span><button class="audio" onclick="speak('cyberbullying')">▶</button></div>
+        <div class="word"><span><strong>identity</strong><br>identidade</span><button class="audio" onclick="speak('identity')">▶</button></div>
+        <div class="word"><span><strong>culture</strong><br>cultura</span><button class="audio" onclick="speak('culture')">▶</button></div>
+        <div class="word"><span><strong>global</strong><br>global</span><button class="audio" onclick="speak('global')">▶</button></div>
+        <div class="word"><span><strong>language</strong><br>língua / linguagem</span><button class="audio" onclick="speak('language')">▶</button></div>
+        <div class="word"><span><strong>responsibility</strong><br>responsabilidade</span><button class="audio" onclick="speak('responsibility')">▶</button></div>
+        <div class="word"><span><strong>respect</strong><br>respeito</span><button class="audio" onclick="speak('respect')">▶</button></div>
+        <div class="word"><span><strong>choice</strong><br>escolha</span><button class="audio" onclick="speak('choice')">▶</button></div>
+        <div class="word"><span><strong>contrast</strong><br>contraste</span><button class="audio" onclick="speak('contrast')">▶</button></div>
+        <div class="word"><span><strong>therefore</strong><br>portanto</span><button class="audio" onclick="speak('therefore')">▶</button></div>
+        <div class="word"><span><strong>although</strong><br>embora</span><button class="audio" onclick="speak('although')">▶</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>💬 20 chunks / expressões importantes</h2>
+      <p>Essas expressões ajudam você a participar, opinar, argumentar e apresentar ideias em inglês.</p>
+      <div class="vocab-grid">
+        <div class="word"><span><strong>In my opinion…</strong><br>Na minha opinião…</span><button class="audio" onclick="speak('In my opinion')">▶</button></div>
+        <div class="word"><span><strong>I agree because…</strong><br>Eu concordo porque…</span><button class="audio" onclick="speak('I agree because')">▶</button></div>
+        <div class="word"><span><strong>I disagree because…</strong><br>Eu discordo porque…</span><button class="audio" onclick="speak('I disagree because')">▶</button></div>
+        <div class="word"><span><strong>According to the text…</strong><br>De acordo com o texto…</span><button class="audio" onclick="speak('According to the text')">▶</button></div>
+        <div class="word"><span><strong>The main idea is…</strong><br>A ideia principal é…</span><button class="audio" onclick="speak('The main idea is')">▶</button></div>
+        <div class="word"><span><strong>The image suggests…</strong><br>A imagem sugere…</span><button class="audio" onclick="speak('The image suggests')">▶</button></div>
+        <div class="word"><span><strong>This is a fact.</strong><br>Isso é um fato.</span><button class="audio" onclick="speak('This is a fact')">▶</button></div>
+        <div class="word"><span><strong>This is an opinion.</strong><br>Isso é uma opinião.</span><button class="audio" onclick="speak('This is an opinion')">▶</button></div>
+        <div class="word"><span><strong>What is the source?</strong><br>Qual é a fonte?</span><button class="audio" onclick="speak('What is the source')">▶</button></div>
+        <div class="word"><span><strong>Can you explain that?</strong><br>Você pode explicar isso?</span><button class="audio" onclick="speak('Can you explain that')">▶</button></div>
+        <div class="word"><span><strong>On the other hand…</strong><br>Por outro lado…</span><button class="audio" onclick="speak('On the other hand')">▶</button></div>
+        <div class="word"><span><strong>However,…</strong><br>Entretanto,…</span><button class="audio" onclick="speak('However')">▶</button></div>
+        <div class="word"><span><strong>Therefore,…</strong><br>Portanto,…</span><button class="audio" onclick="speak('Therefore')">▶</button></div>
+        <div class="word"><span><strong>One example is…</strong><br>Um exemplo é…</span><button class="audio" onclick="speak('One example is')">▶</button></div>
+        <div class="word"><span><strong>We should…</strong><br>Nós deveríamos…</span><button class="audio" onclick="speak('We should')">▶</button></div>
+        <div class="word"><span><strong>We need to…</strong><br>Nós precisamos…</span><button class="audio" onclick="speak('We need to')">▶</button></div>
+        <div class="word"><span><strong>Social media can…</strong><br>As redes sociais podem…</span><button class="audio" onclick="speak('Social media can')">▶</button></div>
+        <div class="word"><span><strong>This issue affects…</strong><br>Esse problema afeta…</span><button class="audio" onclick="speak('This issue affects')">▶</button></div>
+        <div class="word"><span><strong>I learned that…</strong><br>Eu aprendi que…</span><button class="audio" onclick="speak('I learned that')">▶</button></div>
+        <div class="word"><span><strong>To sum up…</strong><br>Resumindo…</span><button class="audio" onclick="speak('To sum up')">▶</button></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>📌 Como estudar para a AV.1 e REC. AV.1</h2>
+      <ul>
+        <li>Revise os descritores trabalhados no trimestre, especialmente para o Simulado / Prova Paraná.</li>
+        <li>Estude as 20 palavras prioritárias.</li>
+        <li>Pratique os 20 chunks comunicativos.</li>
+        <li>Releia atividades do caderno e dos slides.</li>
+        <li>Pratique interpretação de notícias, imagens, campanhas, quadrinhos e textos digitais.</li>
+        <li>Revise conectores de adição, contraste, condição, conclusão e síntese.</li>
+        <li>Use a plataforma Inglês Paraná High para revisar e praticar.</li>
+        <li>Acompanhe os registros e orientações no LRCO.</li>
+      </ul>
+    </section>
+
+    <section class="tips">
+      <h2>⭐ Dicas importantes</h2>
+      <ul>
+        <li>Participe. Participar também é aprender.</li>
+        <li>Use os chunks. Eles ajudam você a falar com mais segurança.</li>
+        <li>Não tenha medo de errar. Comunicação vem antes da perfeição.</li>
+        <li>Confira fontes antes de acreditar em uma informação.</li>
+        <li>Revise aos poucos. Pequenas revisões frequentes ajudam muito.</li>
+        <li>Use a criatividade com responsabilidade.</li>
+      </ul>
+    </section>
+
+    <div class="footer">
+      Let’s read critically, speak clearly and use English to understand the world.<br>
+      Língua Inglesa – 9º Ano | 2º Trimestre – 2026
+    </div>
+  </main>
+
+  <script>
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.85;
+      window.speechSynthesis.speak(utterance);
+    }
+  </script>
+</body>
+</html>
